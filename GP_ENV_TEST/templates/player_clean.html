@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Signo</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<style>
+    :root {
+    --background-color: #333;
+    --text-color: white;
+    --nav-background-color: #111;
+    --nav-text-color: white;
+    --button-background-color: #ffd700;
+    --button-text-color: #1c1c1c;
+}
+
+.light-mode {
+    --background-color: white;
+    --text-color: #333;
+    --nav-background-color: #87CEFA; /* Baby blue */
+    --nav-text-color: #333;
+    --button-background-color: #333;
+    --button-text-color: #ffd700;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+nav {
+    height: 72px;
+    background-color: var(--nav-background-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    color: var(--nav-text-color);
+    margin-left: 20px; /* Adjust margin as needed */
+}
+
+.menu a {
+    color: var(--nav-text-color);
+    margin-right: 20px; /* Adjust margin as needed */
+    text-decoration: none;
+}
+
+button {
+    background-color: var(--button-background-color);
+    color: var(--button-text-color);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#recordingIndicator {
+    display: none;
+    color: red;
+    font-weight: bold;
+}
+
+main {
+    height: calc(100vh - 72px);
+}
+
+.divCtrlPanel {
+    outline: none;
+    border: none;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 400px;
+}
+
+.avatar_wrapper {
+    margin-top: 20px;
+}
+
+.divAv {
+    box-sizing: border-box;
+    position: relative;
+    background: var(--nav-background-color);
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer {
+    background-color: var(--nav-background-color);
+    height: 300px;
+}
+
+button#firstButton {
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+button#replayButton {
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #e6b800;
+}
+
+section#about {
+    background-color: var(--nav-background-color);
+    height: 100vh;
+}
+
+section#about h1 {
+    text-align: center;
+    color: var(--text-color);
+    font-size: 48px;
+    padding-top: 20px;
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleButton = document.getElementById('toggleThemeButton');
+
+        toggleButton.addEventListener('click', function() {
+            document.body.classList.toggle('light-mode');
+        });
+
+        async function setInitialSiGMLText() {
+            try {
+                const response = await fetch('{{ url_for("download_file", filename="1.txt") }}');
+                const sigmlText = await response.text();
+                document.querySelector('.txtaSiGMLText.av0').value = sigmlText;
+            } catch (error) {
+                console.error('Error fetching initial SiGML content:', error);
+            }
+        }
+
+        async function updateSiGMLText() {
+            try {
+                const response = await fetch('{{ url_for("download_file", filename="1.txt") }}');
+                const updatedSigmlText = await response.text();
+                document.querySelector('.txtaSiGMLText.av0').value = updatedSigmlText;
+            } catch (error) {
+                console.error('Error fetching updated SiGML content:', error);
+            }
+        }
+
+        function simulatePlaybackAndUpdate() {
+            CWASA.init();
+            CWASA.playAvatar(0);
+        }
+
+        window.onload = function() {
+            setInitialSiGMLText();
+            simulatePlaybackAndUpdate();
+        };
+
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('bttnPlaySiGMLText')) {
+                updateSiGMLText();
+            }
+        });
+
+        async function initializeModelAndTranslate() {
+            try {
+                document.getElementById('recordingIndicator').style.display = 'block';
+                const response = await fetch('/translate', {
+                    method: 'POST',
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    await updateSiGMLText();
+                    playAvatarSpeech();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            } finally {
+                document.getElementById('recordingIndicator').style.display = 'none';
+            }
+        }
+
+        function playAvatarSpeech() {
+            const secondButton = document.getElementById('secondButton');
+            secondButton.click();
+        }
+
+        const firstButton = document.getElementById('firstButton');
+
+        if (firstButton) {
+            firstButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                initializeModelAndTranslate();
+            });
+        }
+        const replayButton = document.getElementById('replayButton');
+          if (replayButton && secondButton) {
+        replayButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            secondButton.click();
+        });
+    }
+    });
+</script>
+
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <h1>SIGNO</h1>
+            </div>
+            <div class="menu">
+                <a href="#about">About</a>
+            </div>
+            <div class="menu">
+                <a href="#contact">Contact Us</a>
+            </div>
+            <button id="toggleThemeButton">Light/Dark</button>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="col">
+            <div class="divCtrlPanel">
+                <div class="chooseAvatar">
+                    Avatar: <span class="CWASAAvMenu av0"></span>
+                    Speed: <span class="CWASASpeed av0" ></span>
+                </div>
+            </div>
+            <div class="avatar_wrapper">
+                <div class="CWASAAvatar av0" align="center"></div>
+            </div>
+            <div>
+                <textarea class="txtaSiGMLText av0" style="display: none;"></textarea>
+                <button type="submit" id="firstButton">START SPEAKING</button>
+                <button type="submit" id="replayButton">Replay</button>
+                <div id="recordingIndicator">Recording in progress...</div>
+                <form id="translateForm"></form>
+                <button class="bttnPlaySiGMLText av0" type="submit" style="display: none;" id="secondButton">start speaking 2</button>
+            </div>
+        </div>
+    </main>
+    <section id="about" class="container">
+        <h1>ABOUT US</h1>
+    </section>
+    <section id="contact" class="container">
+        <h1>CONTACT US</h1>
+    </section>
+</body>
+</html>

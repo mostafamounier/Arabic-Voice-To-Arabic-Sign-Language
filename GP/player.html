@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>CoffeeScript WebGL ARP Signing Avatar: vhg.2024</title>
+
+<!-- CWA @ vhg.cmp.uea.ac.uk/tech/jas/vhg2024 -->
+
+<link rel="stylesheet" href="style.css">
+<script type="text/javascript" src="script.js"></script>
+
+<script>
+    // Function to set initial SiGML text content
+    async function setInitialSiGMLText() {
+        try {
+            const response = await fetch('final_output/1.txt');
+            const sigmlText = await response.text();
+            document.querySelector('.txtaSiGMLText.av0').value = sigmlText;
+        } catch (error) {
+            console.error('Error fetching initial SiGML content:', error);
+        }
+    }
+
+    // Function to simulate updating SiGML text content
+    async function updateSiGMLText() {
+        try {
+            const response = await fetch('final_output/1.txt');
+            const updatedSigmlText = await response.text();
+            document.querySelector('.txtaSiGMLText.av0').value = updatedSigmlText;
+        } catch (error) {
+            console.error('Error fetching updated SiGML content:', error);
+        }
+    }
+
+    // Simulate playback and update process
+    function simulatePlaybackAndUpdate() {
+        // Initialize and play the avatar
+        CWASA.init();
+        CWASA.playAvatar(0);
+
+        // Simulate checking for updates after playback finishes
+        //setTimeout(updateSiGMLText, 10); // Adjust the delay as needed
+    }
+
+    // Call initialization function on window load
+    window.onload = function() {
+        setInitialSiGMLText();
+        simulatePlaybackAndUpdate();
+    };
+    document.addEventListener('click', function(event) {
+    // Check if the clicked element is a button with class bttnPlaySiGMLText
+    if (event.target.classList.contains('bttnPlaySiGMLText')) {
+        // Call updateSiGMLText() when the button is clicked
+        console.log('simulatePlaybackAndUpdate function called');
+
+        updateSiGMLText();
+    }
+});
+    
+</script>
+
+</head>
+
+<body>
+
+<!--================================================================-->
+<!-- <h3>Program name: SPEECH TO SIGN</h3> -->
+<hr/>
+
+<table align="center">
+<tr>
+
+<!--================================================================-->
+<!-- CWA signing avatar panel 0 -->
+<!--================================================================-->
+<td align="left" valign="center" width="500" height="500">
+    <div class="CWASAAvatar av0" align="center"></div>
+</td>
+<!--================================================================-->
+
+<td></td>
+
+<!--================================================================-->
+<!-- CWA signing avatar GUI panels 0 -->
+<!--================================================================-->
+<td align="center" valign="center">
+
+<!-- Bespoke signing avatar GUI 0 -->
+<!-- <div class="divCtrlPanel"> -->
+
+<!-- Avatar Panel -->
+<!-- Avatar: <span class="CWASAAvMenu av0"></span>
+&nbsp;
+Ambient: <span class="CWASAAmbBox av0"></span>
+<br/> -->
+<!-- Speed Buttons -->
+<!-- Speed (log<sub>2</sub> scale): <span class="CWASASpeed av0"></span> -->
+
+<!-- <hr/> -->
+
+<!-- SiGML URL -->
+<!-- SiGML URL:<br>
+<div class="CWASASiGMLURL av0"></div> -->
+
+<!-- SiGML Text -->
+<!-- SiGML Text:<br> -->
+<textarea class="txtaSiGMLText av0"  style="display: none;" ></textarea>
+<!-- Avatar/Play/Stop BUTTONS -->
+<div class="CWASAPlay av0"></div>
+<!-- <div class="CWASAPlay av0" id="playButton">Play</div> -->
+<!-- <span class="CWASAPlayExtra av0"></span>
+&nbsp;
+Frames:
+<span class="CWASAFrames av0"></span>
+
+<hr/>
+
+<div class="CWASAProgress av0"></div>
+<div class="CWASAStatus av0"></div> -->
+
+<!-- </div> -->
+
+<!--================================================================-->
+<!-- 
+</td>
+</tr>
+</table>
+
+<hr/>
+This example shows how the GUI can be built up from standard components.
+<p>
+The avatar panel is generated automatically, but other buttons and fields are provided using standard components. Components are identified by the class name including the number of the avatar. Multiple instances of some components can be used, but components for the SiGML URL or   -->
+<!-- style="display: none;" -->

@@ -1,0 +1,227 @@
+h3,
+h4 {
+  color: #00a;
+  margin: 2px;
+  margin-top: 2px;
+  /-webkit-margin-before: 0.4em;/
+  /-webkit-margin-after:  0.04em;/
+}
+
+.CWASASpeed.av0 {
+  font-family: monospace;
+  font-size: 1em;
+  font-weight: bold;
+  color: #e33;
+  text-align: center;
+  background-color: var(--background-color);
+}
+
+.bttnSpeedDown.av0,
+.bttnSpeedUp.av0,
+.bttnSpeedReset.av0 {
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+.bttnSpeedDown.av0:hover,
+.bttnSpeedUp.av0:hover,
+.bttnSpeedReset.av0:hover {
+  background-color: #e6b800;
+}
+.txtLogSpeed.av0 {
+  background-color: var(--background-color); /* Same background */
+  color: white; /* White text color */
+}
+.menuAv.av0 {
+  font-family: sans-serif;
+  font-size: 0.9em;
+  width: 6em;
+  background-color: var(--nav-background-color);
+  color: var(--nav-text-color);
+  border: 1px solid #444;
+  padding: 3px;
+  border-radius: 3px;
+  margin: 3px;
+}
+.light-mode .txtLogSpeed.av0 {
+  background-color:  var(--nav-background-color); /* Light background color */
+  color: #333; /* Dark text color */
+}
+
+
+.light-mode .bttnSpeedDown.av0,
+.light-mode .bttnSpeedUp.av0,
+.light-mode .bttnSpeedReset.av0 {
+  background-color: #333;
+  color: #ffd700;
+}
+
+.light-mode .bttnSpeedDown.av0:hover,
+.light-mode .bttnSpeedUp.av0:hover,
+.light-mode .bttnSpeedReset.av0:hover {
+  background-color: #ffd700;
+  color: #333;
+}
+
+.light-mode .menuAv.av0 {
+  background-color: var(--nav-background-color);
+  color: var(--nav-text-color);
+  border: 1px solid #333;
+}
+.txtFPS,
+.txtLogSpeed {
+  font-family: monospace;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  color: #e33;
+  width: 3.5em;
+}
+.txtSF {
+  font-family: monospace;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  color: #e33;
+  width: 4.5em;
+}
+.txtGloss {
+  font-family: monospace;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  color: #e33;
+  width: 10em;
+}
+
+.canvasAv {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+  border: 0px;
+  padding: 0px;
+  border-radius: 5px;
+}
+* .CWASAAvatar {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+  border: 0px;
+  padding: 0px;
+}
+
+.CWASAGUI {
+  text-align: center;
+  position: relative;
+  margin: 0px;
+  border: 0px;
+  padding: 0px;
+}
+
+.txtaSiGMLText,
+.statusLog {
+  font-family: monospace;
+  font-size: 0.9em;
+  width: 306px;
+}
+
+.txtSiGMLURL {
+  font-family: sans-serif;
+  font-size: 0.9em;
+  width: 24em;
+}
+
+.statusExtra {
+  font-family: sans-serif;
+  font-size: 0.8em;
+  width: 24em;
+}
+
+.spanInfo {
+  font-size: 90%;
+}
+
+.stocApplet {
+  visibility: hidden;
+  height: 1px;
+}
+
+.menuAv {
+  font-family: sans-serif;
+  font-size: 0.9em;
+  width: 6em;
+}
+
+.displayed {
+}
+.undisplayed {
+  display: none;
+}
+
+/--------/
+/* style.css */
+
+/* General styles */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+hr {
+  width: 100%;
+  border: 1px solid #444;
+}
+
+table {
+  margin-top: 20px;
+}
+
+td {
+  padding: 10px;
+}
+
+textarea,
+button {
+  transition: all 0.3s ease;
+}
+
+/* Avatar container */
+.CWASAAvatar {
+  width: 700px;
+  height: 700px;
+}
+
+/* Text area */
+.txtaSiGMLText {
+  width: 100%;
+  height: 300px;
+  background-color: #333;
+  border: 2px solid #ffd700;
+  color: #ffd700;
+  padding: 10px;
+  resize: none;
+  font-size: 16px;
+}
+
+/* Buttons */
+
+/* Hidden button for subsequent actions */
+#secondButton {
+  display: none;
+}
+
+/* Form styles */
+/* form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+} */
